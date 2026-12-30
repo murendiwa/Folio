@@ -3,6 +3,7 @@ import portrait from './assets/portrait.webp'
 import { posts } from './data/posts'
 import { projects } from './data/projects'
 import { credits, site, strengths } from './data/site'
+import Model from './Model'
 import Record from './record/Record'
 
 const cv = import.meta.env.BASE_URL + site.cv
@@ -12,7 +13,7 @@ function Nav() {
   return (
     <header className="nav">
       <a href="#top" className="mark">
-        {site.name}
+        {site.mark}
       </a>
       <nav aria-label="Main">
         {[
@@ -99,7 +100,7 @@ function Work() {
   return (
     <section id="work" data-scene="work" className="work">
       <div>
-        <h2>Six projects, one record</h2>
+        <h2>The record so far</h2>
         {projects.map((p, i) => (
           <article key={p.title} data-track={i}>
             <h3>{p.title}</h3>
@@ -227,6 +228,7 @@ export default function App() {
         <Hero />
         <Story />
         <Work />
+        <Model />
         <Writing />
         <Credits />
         <Contact />
