@@ -5,9 +5,9 @@ export async function drawLabel({ name, side, lines }) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const c = canvas.getContext('2d')
-  c.fillStyle = '#ee2f1b'
+  c.fillStyle = '#1a56f0'
   c.fillRect(0, 0, size, size)
-  c.fillStyle = '#16090a'
+  c.fillStyle = '#f3f7ff'
   c.textAlign = 'center'
   c.textBaseline = 'middle'
 

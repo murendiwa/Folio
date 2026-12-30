@@ -31,7 +31,7 @@ void main(){
   vec3 fw = normalize(-ro), rt = vec3(1., 0., 0.), up = cross(rt, fw);
   vec3 rd = normalize(uv.x * rt + uv.y * up + 1.8 * fw);
 
-  vec3 bone = vec3(1., .9, .8), red = vec3(1., .13, .06);
+  vec3 moon = vec3(.84, .92, 1.), blue = vec3(.05, .24, 1.);
   vec3 key = vec3(uKey.x, 1.05, uKey.y), rim = vec3(-1.9, .5, -1.5);
   vec3 col = vec3(0.);
 
@@ -40,10 +40,10 @@ void main(){
     float r = length(P.xz), w = fwidth(r);
     vec3 V = -rd, Lk = normalize(key - P), Lr = normalize(rim - P);
 
-    // the table: a pool of red light that dies away, and the record's own shadow
+    // the table: a pool of blue light that dies away, and the record's own shadow
     float pool = exp(-dot(P.xz - vec2(-1., -1.), P.xz - vec2(-1., -1.)) * .5);
     float shade = smoothstep(.96, 1.5, length(P.xz - vec2(.1, .08)));
-    vec3 table = red * .13 * pool * shade + bone * .004 * exp(-r * .8) * shade;
+    vec3 table = blue * .13 * pool * shade + moon * .004 * exp(-r * .8) * shade;
 
     vec3 T = vec3(-P.z, 0., P.x) / max(r, .0001);
     float a = atan(P.z, P.x) + uSpin;
@@ -62,19 +62,19 @@ void main(){
     float m = sheen(Tw, Lr, V, 90.) * 1.1 + sheen(Tw, Lr, V, 10.) * .06;
     float fall = 1. / (1. + dot(key - P, key - P) * .4);
     float smoothPart = max(gap, 1. - inTracks);
-    vec3 vinyl = vec3(.002, .0014, .0016);
-    vinyl += bone * k * groove * fall * 1.15 * (1. - smoothPart * .72);
-    vinyl += red * m * groove * .62 * (1. - smoothPart * .6);
+    vec3 vinyl = vec3(.0012, .0016, .0026);
+    vinyl += moon * k * groove * fall * 1.15 * (1. - smoothPart * .72);
+    vinyl += blue * m * groove * .62 * (1. - smoothPart * .6);
 
     // the track being read
     float band = smoothstep(0., .1, pos - uTrack) * (1. - smoothstep(.9, 1., pos - uTrack)) * inTracks;
     float sweep = .5 + .5 * pow(.5 + .5 * cos(atan(P.z, P.x) - uTime * .55), 3.);
-    vinyl += red * band * uTrackOn * (.3 + .55 * groove) * sweep;
+    vinyl += blue * band * uTrackOn * (.3 + .55 * groove) * sweep;
     vinyl *= 1. - uTrackOn * .4 * (1. - band);
 
     // the outer lip
     float lip = smoothstep(.985, .993, r) * (1. - smoothstep(.995, 1., r));
-    vinyl += (bone * .3 * pow(max(dot(normalize(vec3(P.x, .0, P.z)), Lk), 0.), 2.) + red * .7 * pow(max(dot(normalize(vec3(P.x, 0., P.z)), Lr), 0.), 2.)) * lip;
+    vinyl += (moon * .3 * pow(max(dot(normalize(vec3(P.x, .0, P.z)), Lk), 0.), 2.) + blue * .7 * pow(max(dot(normalize(vec3(P.x, 0., P.z)), Lr), 0.), 2.)) * lip;
 
     // the paper label
     float cs = cos(uSpin), ss = sin(uSpin);
@@ -90,7 +90,7 @@ void main(){
   }
 
   // haze in the beam
-  col += red * .011 * exp(-length(uv - vec2(-.9, 1.1)) * 1.1);
+  col += blue * .011 * exp(-length(uv - vec2(-.9, 1.1)) * 1.1);
   col *= uLight;
   col = col / (1. + col * .55);
   col = pow(col, vec3(1. / 2.2));

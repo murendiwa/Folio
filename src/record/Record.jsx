@@ -3,9 +3,9 @@ import { projects } from '../data/projects'
 import { site } from '../data/site'
 import { startRecord } from './stage'
 
-const label = { name: `${site.name} ${site.surname}`, side: 'A', lines: ['Six projects', 'Made in Pretoria'] }
+const label = { name: `${site.name} ${site.surname}`, side: 'A', lines: ['Selected projects', 'Made in Pretoria'] }
 
-/** The record behind the page. Without WebGL 2 the page keeps a plain red glow. */
+/** The record behind the page. Without WebGL 2 the page keeps a plain blue glow. */
 export default function Record() {
   const ref = useRef(null)
   useEffect(() => {

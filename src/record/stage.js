@@ -7,6 +7,7 @@ const WIDE = {
   hero: { elev: 0.5, dist: 1.75, x: 0.72, y: -0.2, roll: -0.22, light: 1.15 },
   story: { elev: 0.16, dist: 1.5, x: 0.5, y: -1.2, roll: 0.1, light: 0.6 },
   work: { elev: 1.3, dist: 2.05, x: -0.92, y: 0, roll: 0.12, light: 1 },
+  model: { elev: 0.7, dist: 2.3, x: 1.55, y: 0.55, roll: 0.25, light: 0.55 },
   writing: { elev: 0.28, dist: 1.25, x: 1.3, y: -0.7, roll: 0.3, light: 0.4 },
   credits: { elev: 0.9, dist: 2.2, x: -1.75, y: 0.1, roll: 0.3, light: 0.5 },
   contact: { elev: 0.78, dist: 1.02, x: 1.02, y: -0.2, roll: -0.35, light: 1.05 },
@@ -15,6 +16,7 @@ const TALL = {
   hero: { elev: 0.62, dist: 1.6, x: 0.35, y: 0.85, roll: -0.25, light: 1.15 },
   story: { elev: 0.16, dist: 1.5, x: 0.3, y: -2.6, roll: 0.1, light: 0.5 },
   work: { elev: 1.25, dist: 2.1, x: 0, y: 1.2, roll: 0.1, light: 0.26 },
+  model: { elev: 0.7, dist: 2.3, x: 0.9, y: 1.5, roll: 0.25, light: 0.4 },
   writing: { elev: 0.28, dist: 1.4, x: 0.8, y: -2.2, roll: 0.3, light: 0.35 },
   credits: { elev: 0.95, dist: 2.4, x: -1.3, y: 0, roll: 0.3, light: 0.3 },
   contact: { elev: 0.8, dist: 1.15, x: 0.3, y: 1.35, roll: -0.35, light: 0.95 },
@@ -57,7 +59,7 @@ export function startRecord(canvas, label, tracks) {
   gl.uniform1f(loc.uTracks, tracks)
 
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([238, 47, 27, 255]))
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([26, 86, 240, 255]))
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
