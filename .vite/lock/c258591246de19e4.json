@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/sidim/OneDrive/Desktop/FOLIO",
+  "configFile": null,
+  "mode": "development",
+  "pid": 25464,
+  "startTime": "win32:639341986731713631",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
